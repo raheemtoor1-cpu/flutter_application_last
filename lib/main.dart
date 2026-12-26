@@ -572,10 +572,39 @@ class _TimetableHomeState extends State<TimetableHome> {
                   // TOP
                   // ==========================================
 
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Column(
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final addButton = ElevatedButton.icon(
+                        onPressed: showAddClassDialog,
+                        icon: const Icon(Icons.add),
+                        label: const Text('Add'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF1AA9F7),
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 13,
+                          ),
+                          elevation: 8,
+                        ),
+                      );
+
+                      final deleteButton = ElevatedButton.icon(
+                        onPressed: deleteSelectedClass,
+                        icon: const Icon(Icons.delete_outline),
+                        label: const Text('Delete'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.redAccent.withOpacity(0.85),
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 13,
+                          ),
+                          elevation: 8,
+                        ),
+                      );
+
+                      const heading = Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
@@ -585,9 +614,7 @@ class _TimetableHomeState extends State<TimetableHome> {
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-
                           SizedBox(height: 4),
-
                           Text(
                             'Weekly schedule',
                             style: TextStyle(
@@ -596,46 +623,41 @@ class _TimetableHomeState extends State<TimetableHome> {
                             ),
                           ),
                         ],
-                      ),
+                      );
 
-                      Row(
+                      // On narrow phones, place the action buttons below the heading.
+                      if (constraints.maxWidth < 500) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            heading,
+                            const SizedBox(height: 14),
+                            Row(
+                              children: [
+                                Expanded(child: addButton),
+                                const SizedBox(width: 10),
+                                Expanded(child: deleteButton),
+                              ],
+                            ),
+                          ],
+                        );
+                      }
+
+                      // On wider screens, keep the heading and buttons on one row.
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          ElevatedButton.icon(
-                            onPressed: showAddClassDialog,
-                            icon: const Icon(Icons.add),
-                            label: const Text('Add'),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF1AA9F7),
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 18,
-                                vertical: 13,
-                              ),
-                              elevation: 8,
-                            ),
-                          ),
-
-                          const SizedBox(width: 10),
-
-                          ElevatedButton.icon(
-                            onPressed: deleteSelectedClass,
-                            icon: const Icon(Icons.delete_outline),
-                            label: const Text('Delete'),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.redAccent.withOpacity(
-                                0.85,
-                              ),
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 18,
-                                vertical: 13,
-                              ),
-                              elevation: 8,
-                            ),
+                          heading,
+                          Row(
+                            children: [
+                              addButton,
+                              const SizedBox(width: 10),
+                              deleteButton,
+                            ],
                           ),
                         ],
-                      ),
-                    ],
+                      );
+                    },
                   ),
 
                   const SizedBox(height: 24),
