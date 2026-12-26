@@ -142,9 +142,9 @@ class _TimetableHomeState extends State<TimetableHome> {
     '4:30',
   ];
 
-  final double cellWidth = 105;
+  final double cellWidth = 55;
 
-  final double dayWidth = 110;
+  final double dayWidth = 65;
 
   @override
   void initState() {
@@ -683,13 +683,13 @@ class _TimetableHomeState extends State<TimetableHome> {
         children: [
           // HEADER
           SizedBox(
-            height: 60,
+            height: 45,
             child: Row(
               children: [
                 // Blank top-left
                 Container(
                   width: dayWidth,
-                  height: 60,
+                  height: 45,
                   decoration: BoxDecoration(
                     color: const Color(0xFF0B2438).withOpacity(0.95),
                     border: Border.all(color: Colors.white.withOpacity(0.10)),
@@ -699,7 +699,7 @@ class _TimetableHomeState extends State<TimetableHome> {
                 ...timeSlots.map((time) {
                   return Container(
                     width: cellWidth,
-                    height: 60,
+                    height: 45,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: const Color(0xFF0B2438).withOpacity(0.95),
@@ -736,12 +736,12 @@ class _TimetableHomeState extends State<TimetableHome> {
     final totalGridWidth = timeSlots.length * cellWidth;
 
     return SizedBox(
-      height: 90,
+      height: 55,
       child: Row(
         children: [
           Container(
             width: dayWidth,
-            height: 90,
+            height: 55,
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: Colors.white.withOpacity(0.025),
@@ -755,7 +755,7 @@ class _TimetableHomeState extends State<TimetableHome> {
 
           SizedBox(
             width: totalGridWidth,
-            height: 90,
+            height: 55,
             child: Stack(
               children: [
                 // EMPTY CELLS
@@ -763,7 +763,7 @@ class _TimetableHomeState extends State<TimetableHome> {
                   children: List.generate(timeSlots.length, (index) {
                     return Container(
                       width: cellWidth,
-                      height: 90,
+                      height: 55,
                       decoration: BoxDecoration(
                         color: Colors.transparent,
                         border: Border.all(
@@ -811,7 +811,7 @@ class _TimetableHomeState extends State<TimetableHome> {
       left: left + 3,
       top: 3,
       width: width - 6,
-      height: 84,
+      height: 49,
       child: GestureDetector(
         onTap: () {
           selectClass(entry);
